@@ -17,7 +17,7 @@ library only: it runs as a GitHub Action and in any other CI.
 Create the key in the app under **Settings, API keys** and store it as a repository or
 organization secret. Each run uses one scan of your plan.
 
-Most apps have findings at `high` on their first scan, many of them in bundled SDKs. Start at the default, mark what does not apply as a false positive in the app, then lower the threshold to `high`.
+Most apps have findings at `high` on their first scan, many of them in bundled SDKs. Start at the default, and lower the threshold to `high` once your scans have none left at `high`. Each build is a new scan, so a false-positive mark made in the app does not carry over to the next build.
 
 ### App Bundles
 
@@ -139,7 +139,8 @@ printed as a warning and added to the job summary; it never fails the build eith
 
 If the workspace already runs its maximum of scans, or the queue is full, the script waits
 and tries again until `wait-timeout`, so two pipelines that start together queue instead of
-failing. A finding you mark as a false positive in the app stops blocking the next build.
+failing. Each build is a new scan: a finding you mark as a false positive in the app is found
+again, unmarked, by the next build.
 
 ## Troubleshooting
 
